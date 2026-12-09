@@ -32,55 +32,18 @@
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
 
-  function guessDishEmoji(item, rest) {
-    const text = removeAccents(`${item.name} ${item.category || ""}`);
-    if (text.includes("coca") || text.includes("tra") || text.includes("nuoc") || text.includes("cafe") || text.includes("ep")) return "🥤";
-    if (text.includes("sua chua") || text.includes("kem") || text.includes("che")) return "🍨";
-    if (text.includes("pizza")) return "🍕";
-    if (text.includes("burger")) return "🍔";
-    if (text.includes("khoai")) return "🍟";
-    if (text.includes("pho") || text.includes("ramen") || text.includes("mi ") || text.includes("mien")) return "🍜";
-    if (text.includes("bun") || text.includes("lau")) return "🍲";
-    if (text.includes("kimbap") || text.includes("sushi")) return "🍙";
-    if (text.includes("com")) return "🍚";
-    if (text.includes("ga")) return "🍗";
-    if (text.includes("bo") || text.includes("trau") || text.includes("bit tet") || text.includes("suon") || text.includes("thit")) return "🥩";
-    if (text.includes("ca")) return "🐟";
-    if (text.includes("cuon") || text.includes("nem")) return "🌯";
-    if (text.includes("tokbokki")) return "🍢";
-    if (text.includes("salad") || text.includes("nam")) return "🥗";
-    if (text.includes("combo")) return "🍱";
-    return rest?.emoji || "🍽️";
-  }
-
-  const svgCache = new Map();
-  function createDishPlaceholderSvg(item, rest) {
-    const key = `${rest.id}::${item.name}::${item.category || ""}`;
-    if (svgCache.has(key)) return svgCache.get(key);
-
-    const [bg1, bg2] = rest.gradient || ["#C8322B", "#7F1D1D"];
-    const emoji = guessDishEmoji(item, rest);
-    const safeTitle = escapeHtml((item.name || "Món ăn").toUpperCase().slice(0, 26));
-    const safeSub = escapeHtml(`${rest.name} · ${item.category || "Thực đơn"}`.slice(0, 36));
-
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
-      <defs>
-        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="${bg1}"/>
-          <stop offset="100%" stop-color="${bg2}"/>
-        </linearGradient>
-      </defs>
-      <rect width="500" height="400" fill="url(#g)"/>
-      <circle cx="250" cy="154" r="74" fill="rgba(255,255,255,0.16)"/>
-      <text x="250" y="180" font-size="78" text-anchor="middle">${emoji}</text>
-      <rect x="36" y="270" width="428" height="86" rx="14" fill="rgba(24,24,27,0.72)"/>
-      <text x="250" y="305" font-family="sans-serif" font-size="18" font-weight="800" fill="#FFFFFF" text-anchor="middle">${safeTitle}</text>
-      <text x="250" y="333" font-family="sans-serif" font-size="13" font-weight="600" fill="#FDE047" text-anchor="middle">${safeSub}</text>
-    </svg>`;
-
-    const uri = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    svgCache.set(key, uri);
-    return uri;
+  function copyText(text, successMsg) {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
   }
 
   // ==================== DATA ====================
@@ -94,12 +57,18 @@
         restaurantName: r.name,
         section: item.section || "single",
         category: item.category || "Thực đơn",
-        price: Number(item.price) || 0,
-        img: item.img || "",
-        fallback: createDishPlaceholderSvg(item, r)
+        price: Number(item.price) || 0
       };
     });
-    return { ...r, menu: normalizedMenu };
+    return {
+      ...r,
+      phone: String(r.phone || "").trim(),
+      qr: {
+        voucher: String(r.qr?.voucher || "").trim(),
+        bank: String(r.qr?.bank || "").trim()
+      },
+      menu: normalizedMenu
+    };
   });
 
   const REST_MAP = new Map(RESTAURANTS.map((r) => [r.id, r]));
@@ -242,6 +211,71 @@
 
   function closeSwitcherModal() {
     document.getElementById("switcherModal").hidden = true;
+  }
+
+  function renderQrSlot(title, badge, src, emptyLabel) {
+    if (src) {
+      return `
+        <div class="qr-card">
+          <div class="qr-card-head">
+            <span class="qr-card-title">${title}</span>
+            <span class="qr-status ready">${badge}</span>
+          </div>
+          <a class="qr-frame" href="${escapeHtml(src)}" target="_blank" rel="noopener" title="Mở ảnh kích thước gốc">
+            <img src="${escapeHtml(src)}" alt="${escapeHtml(title)}" loading="lazy" />
+          </a>
+          <div class="qr-hint">Nhấn vào ảnh để mở phóng to</div>
+        </div>
+      `;
+    }
+    return `
+      <div class="qr-card is-empty">
+        <div class="qr-card-head">
+          <span class="qr-card-title">${title}</span>
+          <span class="qr-status pending">Chờ cập nhật</span>
+        </div>
+        <div class="qr-empty-box">${escapeHtml(emptyLabel)}</div>
+      </div>
+    `;
+  }
+
+  function openQrModal(restId) {
+    const rest = REST_MAP.get(restId);
+    if (!rest) return;
+    closeSwitcherModal();
+    const modal = document.getElementById("qrModal");
+    document.getElementById("qrModalTitle").textContent = `${rest.emoji} ${rest.name}`;
+    document.getElementById("qrModalSub").textContent = rest.location || "";
+
+    const telDigits = rest.phone.replace(/[^\d+]/g, "");
+    const phoneHtml = rest.phone
+      ? `
+        <div class="qr-contact-bar">
+          <div class="qr-contact-info">
+            <span class="qr-contact-label">📞 SĐT liên hệ</span>
+            <a class="qr-contact-phone" href="tel:${escapeHtml(telDigits)}">${escapeHtml(rest.phone)}</a>
+          </div>
+          <button type="button" class="btn-sm" data-copy-phone="${escapeHtml(rest.phone)}">Copy SĐT</button>
+        </div>
+      `
+      : `
+        <div class="qr-contact-bar is-empty">
+          <span class="qr-contact-label">📞 SĐT liên hệ: <span class="muted">Chưa cập nhật</span></span>
+        </div>
+      `;
+
+    document.getElementById("qrModalBody").innerHTML = `
+      ${phoneHtml}
+      <div class="qr-grid">
+        ${renderQrSlot("🎟️ QR Voucher", "Sẵn sàng", rest.qr.voucher, "Chưa có ảnh QR Voucher")}
+        ${renderQrSlot("💳 QR Chuyển khoản", "Sẵn sàng", rest.qr.bank, "Chưa có ảnh QR Chuyển khoản")}
+      </div>
+    `;
+    modal.hidden = false;
+  }
+
+  function closeQrModal() {
+    document.getElementById("qrModal").hidden = true;
   }
 
   function renderSwitcherList() {
@@ -471,13 +505,15 @@
 
     grouped.forEach((g) => {
       subtotalAll += g.subtotal;
+      const rest = REST_MAP.get(g.list[0]?.restaurantId);
+      const phonePart = rest?.phone ? ` · 📞 ${rest.phone}` : "";
       const lines = g.list.map((it) => {
         totalQty += it.qty;
         const p = it.price > 0 ? formatMoney(it.price * it.qty) : "Theo giá quán";
         return `  - ${it.qty}x ${it.name}: ${p}`;
       });
       const sub = g.subtotal > 0 ? ` (${formatMoney(g.subtotal)})` : "";
-      blocks.push(`🍽️ ${g.name.toUpperCase()}${sub}\n${lines.join("\n")}`);
+      blocks.push(`🍽️ ${g.name.toUpperCase()}${phonePart}${sub}\n${lines.join("\n")}`);
     });
 
     const discountApplied = Math.min(subtotalAll, getVoucherAmount());
@@ -490,43 +526,24 @@
 
     const text = `🧾 ORDER NHÓM · VINCOM OCEAN PARK 1\n${blocks.join("\n\n")}${noteLine}${discountLine}\n\n💰 Thanh toán (${totalQty} suất): ${formatMoney(finalTotal)}`;
 
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast("Đã copy bill gửi nhóm!"));
-    } else {
-      const ta = document.createElement("textarea");
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand("copy");
-      document.body.removeChild(ta);
-      showToast("Đã copy bill gửi nhóm!");
-    }
+    copyText(text, "Đã copy bill gửi nhóm!");
   }
 
-  // ==================== RENDER: DISH CARD ====================
+  // ==================== RENDER: DISH CARD (TEXT-ONLY) ====================
   function renderDishCard(item, showRestTag = false) {
     const qty = cart[item.uid]?.qty || 0;
-    const hasImg = Boolean(item.img && item.img.trim());
-    const imgSrc = hasImg ? item.img : item.fallback;
 
     return `
       <article class="dish-card ${qty > 0 ? "in-cart" : ""}">
-        <div class="dish-media">
-          <img
-            class="dish-img"
-            src="${escapeHtml(imgSrc)}"
-            alt="${escapeHtml(item.name)}"
-            loading="lazy"
-            onerror="this.onerror=null;this.src='${item.fallback}';"
-          />
-          ${item.bestSeller ? `<span class="dish-hot">★ Hot</span>` : ""}
-          ${
-            showRestTag
-              ? `<button class="dish-rest-tag" data-open-rest="${escapeHtml(item.restaurantId)}">${escapeHtml(item.restaurantName)}</button>`
-              : ""
-          }
-        </div>
         <div class="dish-body">
+          <div class="dish-top">
+            ${
+              showRestTag
+                ? `<button class="dish-rest-tag" data-open-rest="${escapeHtml(item.restaurantId)}">${escapeHtml(item.restaurantName)}</button>`
+                : `<span class="dish-cat-tag">${escapeHtml(item.category)}</span>`
+            }
+            ${item.bestSeller ? `<span class="dish-hot">★ Hot</span>` : ""}
+          </div>
           <div class="dish-name">${escapeHtml(item.name)}</div>
           ${item.en ? `<div class="dish-desc">${escapeHtml(item.en)}</div>` : ""}
           ${
@@ -557,6 +574,7 @@
     const [g1, g2] = r.gradient || ["#C8322B", "#7F1D1D"];
     const isPinned = pinnedIds.has(r.id);
     const inCart = getCartCountByRest(r.id);
+    const qrCount = (r.qr.voucher ? 1 : 0) + (r.qr.bank ? 1 : 0);
 
     return `
       <div class="ready-card" data-open-rest="${escapeHtml(r.id)}" role="button" tabindex="0">
@@ -570,6 +588,7 @@
           <div class="ready-meta">
             <span class="text-emerald">${r.menu.length} món</span>
             ${r.voucher ? `<span class="muted">· Voucher #${String(r.stt).padStart(2, "0")}</span>` : ""}
+            ${qrCount > 0 ? `<span class="muted">· QR (${qrCount}/2)</span>` : ""}
           </div>
         </div>
         <button class="pin-btn ${isPinned ? "pinned" : ""}" data-pin-rest="${escapeHtml(r.id)}" title="Ghim">${isPinned ? "★" : "☆"}</button>
@@ -720,6 +739,9 @@
     const isPinned = pinnedIds.has(rest.id);
     const [g1, g2] = rest.gradient || ["#C8322B", "#7F1D1D"];
 
+    const qrCount = (rest.qr.voucher ? 1 : 0) + (rest.qr.bank ? 1 : 0);
+    const telDigits = rest.phone.replace(/[^\d+]/g, "");
+
     const headerHtml = `
       <div class="rest-header">
         <div class="rest-header-left">
@@ -730,12 +752,18 @@
               ${rest.voucher ? `<span class="voucher-pill">Voucher #${String(rest.stt).padStart(2, "0")}</span>` : ""}
             </div>
             <div class="rest-header-sub">
-              ${escapeHtml(rest.location)}${rest.phone ? ` · ${escapeHtml(rest.phone)}` : ""}
+              <span>${escapeHtml(rest.location)}</span>
+              ${
+                rest.phone
+                  ? ` · <a class="phone-link" href="tel:${escapeHtml(telDigits)}">📞 ${escapeHtml(rest.phone)}</a>`
+                  : ""
+              }
             </div>
           </div>
         </div>
         <div class="rest-actions">
           <button class="btn-sm" id="backToDirectoryBtn">← Tất cả quán</button>
+          <button class="btn-sm btn-qr" data-open-qr="${escapeHtml(rest.id)}">QR &amp; Liên hệ${qrCount > 0 ? ` (${qrCount}/2)` : ""}</button>
           <button class="btn-sm ${isPinned ? "active" : ""}" data-pin-rest="${escapeHtml(rest.id)}">${isPinned ? "★ Đã ghim" : "☆ Ghim"}</button>
           <button class="btn-sm" id="copyRestLinkBtn">Copy link</button>
         </div>
@@ -873,7 +901,10 @@
           <div class="cart-group">
             <div class="cart-group-head">
               <button class="cart-group-name" data-open-rest="${escapeHtml(g.id)}">${escapeHtml(g.name)}</button>
-              <span class="cart-group-sub">${g.subtotal > 0 ? formatMoney(g.subtotal) : ""}</span>
+              <div class="cart-group-right">
+                <button class="cart-qr-btn" data-open-qr="${escapeHtml(g.id)}" title="Xem QR &amp; SĐT quán">QR</button>
+                <span class="cart-group-sub">${g.subtotal > 0 ? formatMoney(g.subtotal) : ""}</span>
+              </div>
             </div>
             ${g.items
               .map(
@@ -945,7 +976,13 @@
 
     document.getElementById("backToDirectoryBtn")?.addEventListener("click", () => goHome());
     document.getElementById("copyRestLinkBtn")?.addEventListener("click", () => {
-      navigator.clipboard?.writeText(window.location.href).then(() => showToast("Đã copy link quán!"));
+      copyText(window.location.href, "Đã copy link quán!");
+    });
+    c.querySelectorAll("[data-open-qr]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openQrModal(btn.dataset.openQr);
+      });
     });
 
     c.querySelectorAll("[data-cuisine]").forEach((btn) => {
@@ -1099,6 +1136,14 @@
       globalInput.focus();
     });
 
+    // QR & Contact modal
+    document.getElementById("closeQrBtn").addEventListener("click", closeQrModal);
+    document.getElementById("qrModal").addEventListener("click", (e) => {
+      if (e.target.id === "qrModal") closeQrModal();
+      const copyBtn = e.target.closest("[data-copy-phone]");
+      if (copyBtn) copyText(copyBtn.dataset.copyPhone, `Đã copy SĐT ${copyBtn.dataset.copyPhone}`);
+    });
+
     // Shortcuts: "/" for search, Ctrl/Cmd+K for quick switcher, Esc to close overlays
     document.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -1109,6 +1154,7 @@
         globalInput.focus();
       } else if (e.key === "Escape") {
         closeSwitcherModal();
+        closeQrModal();
         if (isMobileViewport()) closeCartDrawer();
       }
     });
@@ -1120,6 +1166,11 @@
     document.getElementById("cartBackdrop").addEventListener("click", closeCartDrawer);
 
     document.getElementById("cartBody").addEventListener("click", (e) => {
+      const qrBtn = e.target.closest("[data-open-qr]");
+      if (qrBtn) {
+        openQrModal(qrBtn.dataset.openQr);
+        return;
+      }
       const qtyBtn = e.target.closest("[data-qty-uid]");
       if (qtyBtn) {
         updateCartQty(qtyBtn.dataset.qtyUid, Number(qtyBtn.dataset.delta));

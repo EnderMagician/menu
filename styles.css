@@ -500,7 +500,30 @@ button, input, select {
 .rest-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
+}
+
+.phone-link {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.phone-link:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.btn-qr {
+  background: var(--emerald-soft);
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+
+.btn-qr:hover {
+  border-color: var(--emerald);
+  background: #D1FAE5;
 }
 
 .btn-sm, .select-sm {
@@ -571,11 +594,11 @@ button, input, select {
   border-color: var(--ink);
 }
 
-/* ==================== DISH GRID ==================== */
+/* ==================== DISH GRID (TEXT-ONLY) ==================== */
 .dish-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 12px;
 }
 
 .dish-card {
@@ -597,38 +620,42 @@ button, input, select {
   border-color: var(--brand);
 }
 
-.dish-media {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 5 / 4;
-  background: var(--subtle);
-  border-bottom: 1px solid var(--border);
+.dish-body {
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
-.dish-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.dish-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.dish-cat-tag {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--subtle);
+  padding: 2px 7px;
+  border-radius: 5px;
 }
 
 .dish-hot {
-  position: absolute;
-  top: 7px;
-  right: 7px;
   background: #FACC15;
   color: var(--ink);
   font-size: 0.65rem;
   font-weight: 800;
   padding: 2px 6px;
   border-radius: 5px;
+  flex-shrink: 0;
 }
 
 .dish-rest-tag {
-  position: absolute;
-  bottom: 7px;
-  right: 7px;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--subtle);
   color: var(--ink);
   border: 1px solid var(--border);
   font-size: 0.68rem;
@@ -638,11 +665,8 @@ button, input, select {
   cursor: pointer;
 }
 
-.dish-body {
-  padding: 11px 12px 12px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
+.dish-rest-tag:hover {
+  border-color: var(--ink);
 }
 
 .dish-name {
@@ -898,6 +922,169 @@ button, input, select {
   color: var(--muted);
 }
 
+/* ==================== QR & CONTACT MODAL ==================== */
+.qr-dialog {
+  width: min(620px, 100%);
+  max-height: 86vh;
+  background: var(--surface);
+  border-radius: 14px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.qr-head {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qr-head-info h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.qr-head-info p {
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.qr-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qr-contact-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.qr-contact-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qr-contact-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.qr-contact-phone {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--brand);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.qr-contact-phone:hover {
+  text-decoration: underline;
+}
+
+.qr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.qr-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.qr-card-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.qr-status {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+}
+
+.qr-status.ready {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.qr-status.pending {
+  background: var(--subtle);
+  color: var(--muted);
+}
+
+.qr-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.qr-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.qr-hint {
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.qr-empty-box {
+  flex: 1;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
 /* ==================== STICKY ORDER PANEL (DESKTOP) / DRAWER (MOBILE) ==================== */
 .drawer-backdrop {
   position: fixed;
@@ -976,6 +1163,28 @@ button, input, select {
 }
 
 .cart-group-name:hover { color: var(--brand); }
+
+.cart-group-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cart-qr-btn {
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid #A7F3D0;
+  background: var(--emerald-soft);
+  color: #065F46;
+  font-size: 0.67rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cart-qr-btn:hover {
+  border-color: var(--emerald);
+  background: #D1FAE5;
+}
 
 .cart-group-sub {
   font-size: 0.75rem;
@@ -1320,5 +1529,6 @@ button, input, select {
   .workspace { padding: 14px 12px 84px; }
   .custom-form { grid-template-columns: 1fr; }
   .dish-grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; }
+  .qr-grid { grid-template-columns: 1fr; }
   .floating-cart-pill:not([hidden]) { width: calc(100% - 24px); justify-content: space-between; }
 }

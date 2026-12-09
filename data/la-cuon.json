@@ -1,0 +1,28 @@
+{
+  "quan": "Là Cuốn",
+  "dia_diem": "Vincom",
+  "tags": ["Vincom", "Freeship"],
+  "ship": 0,
+  "bua": "Bữa trưa",
+  "khung_gio": "07:00–10:30",
+  "don_vi_tien": "VNĐ",
+  "so_mon": 16,
+  "mon": [
+    { "ten": "Bún ốc", "nhom": "Món chính", "gia": 50000 },
+    { "ten": "Bún ốc", "nhom": "Món chính", "gia": 60000 },
+    { "ten": "Bún ốc", "nhom": "Món chính", "gia": 70000 },
+    { "ten": "Bánh tráng cuốn thịt quay", "nhom": "Món chính", "gia": 100000 },
+    { "ten": "Bánh tôm Hồ Tây", "nhom": "Món chính", "gia": 50000 },
+    { "ten": "Nem lụi", "nhom": "Món chính", "gia": 90000 },
+    { "ten": "Bún mắm thịt quay", "nhom": "Món chính", "gia": 60000 },
+    { "ten": "Bánh bột lọc Huế", "nhom": "Món chính", "gia": 50000 },
+    { "ten": "Bún chả", "nhom": "Món chính", "gia": 60000 },
+    { "ten": "Bún chả", "nhom": "Món chính", "gia": 70000 },
+    { "ten": "Nem nướng Nha Trang", "nhom": "Món chính", "gia": 60000 },
+    { "ten": "Bún trộn nem nướng", "nhom": "Món chính", "gia": 60000 },
+    { "ten": "Bún trộn thịt nướng", "nhom": "Món chính", "gia": 60000 },
+    { "ten": "Bún măng mọc", "nhom": "Món chính", "gia": 50000 },
+    { "ten": "Bún măng ngan", "nhom": "Món chính", "gia": 60000 },
+    { "ten": "Bún măng ngan mọc", "nhom": "Món chính", "gia": 70000 }
+  ]
+}

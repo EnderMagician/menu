@@ -1,17 +1,15 @@
 /**
  * DANH BẠ GIAN HÀNG & THỰC ĐƠN — VINCOM OCEAN PARK 1 FOOD HUB
  *
- * Cách bổ sung thực đơn cho quán mới (cực kỳ đơn giản):
+ * Quy ước ảnh trong thư mục ./images/:
+ * - Chỉ lưu ảnh QR của các quán (không lưu ảnh từng món ăn).
+ * - Mỗi quán có 2 QR: `qr.voucher` (QR Voucher) và `qr.bank` (QR Chuyển khoản), kèm `phone` (SĐT liên hệ).
+ *
+ * Cách bổ sung thực đơn cho quán mới:
  * Tìm quán tương ứng bên dưới và thêm các món vào mảng `menu: [...]`.
  * Chỉ cần tối thiểu 3 trường: `name`, `price`, `category`.
  * Các trường tuỳ chọn: `en`, `section` ("combo" | "single"), `people`, `items` (mảng món trong combo),
- * `note`, `bestSeller` (true/false), `img` (đường dẫn ảnh, có thể bỏ trống — hệ thống tự tạo ảnh minh họa SVG).
- *
- * Ví dụ:
- * menu: [
- *   { name: "Bún bò Huế đặc biệt", category: "Bún bò", price: 65000, bestSeller: true },
- *   { name: "Bánh bèo chén", category: "Bánh Huế", price: 45000, note: "6 chén nóng hổi", img: "./images/net-hue/banh-beo.jpg" }
- * ]
+ * `note`, `bestSeller` (true/false).
  */
 
 window.RESTAURANTS_DATA = [
@@ -23,6 +21,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Món Việt",
     cuisineDetail: "Ẩm thực Cố Đô Huế",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Hương vị cố đô đậm đà, chuẩn vị Huế xưa",
     emoji: "🍜",
     accent: "#7C2D12",
@@ -39,6 +42,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Gà rán & Âu",
     cuisineDetail: "Gà rán & Fast Food",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Vị ngon trên từng ngón tay — Gà rán giòn cay chuẩn Mỹ",
     emoji: "🍗",
     accent: "#C8102E",
@@ -55,6 +63,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Món Việt",
     cuisineDetail: "Đặc sản Thịt Trâu tươi",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Đặc sản trâu tươi giật — Đậm vị truyền thống Việt",
     emoji: "🥩",
     accent: "#92400E",
@@ -71,6 +84,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Gà rán & Âu",
     cuisineDetail: "Pizza, Pasta & BBQ Ribs",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Pizza thủ công, sườn nướng BBQ & Mì Ý chuẩn vị",
     emoji: "🍕",
     accent: "#B91C1C",
@@ -87,6 +105,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Gà rán & Âu",
     cuisineDetail: "Gà rán giòn & Bánh quy bơ mật ong",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Gà tươi 100% — Giòn rụm đậm đà, bánh quy mật ong trứ danh",
     emoji: "🍗",
     accent: "#D97706",
@@ -103,6 +126,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Hàn & Nhật",
     cuisineDetail: "Gà xào bắp cải phô mai Hàn Quốc",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Gà xào bắp cải kéo sợi phô mai chuẩn vị Seoul",
     emoji: "🥘",
     accent: "#C2410C",
@@ -119,6 +147,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Gà rán & Âu",
     cuisineDetail: "Bít tết chảo gang Hà Nội",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Bít tết chảo gang xèo xèo nóng hổi, bánh mì giòn rụm",
     emoji: "🍳",
     accent: "#78350F",
@@ -135,6 +168,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Món Việt",
     cuisineDetail: "Bún trộn bò xào truyền thống",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Bún trộn bò xào mềm thơm, hành phi giòn & nước mắm chua ngọt",
     emoji: "🥗",
     accent: "#15803D",
@@ -151,6 +189,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Món Việt",
     cuisineDetail: "Bún cá giòn & Nước chấm đặc trưng",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Cá chiên vàng giòn rụm, nước chấm chua cay dậy vị",
     emoji: "🐟",
     accent: "#0369A1",
@@ -167,6 +210,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Món Việt",
     cuisineDetail: "Bún riêu cua đồng & Tóp mỡ giòn",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Nước dùng riêu cua thanh ngọt, đầy ắp tóp mỡ & giò tai",
     emoji: "🍲",
     accent: "#BE123C",
@@ -183,6 +231,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Tráng miệng & Healthy",
     cuisineDetail: "Healthy Food, Salad & Đồ uống tươi",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Tươi ngon mỗi ngày — Lựa chọn nhẹ nhàng, thanh mát",
     emoji: "🥑",
     accent: "#059669",
@@ -197,15 +250,37 @@ window.RESTAURANTS_DATA = [
     voucher: true,
     name: "Là Cuốn",
     cuisine: "Món Việt",
-    cuisineDetail: "Món cuốn Việt & Nước chấm đặc sản",
-    location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
-    slogan: "Đủ vị cuốn tươi thanh mát, chấm đẫm mắm nêm & tương bơ",
+    cuisineDetail: "Món cuốn, Bún ốc, Bún chả & Đặc sản Việt",
+    location: "Vincom Ocean Park 1 · Freeship · Bữa trưa (07:00–10:30)",
+    phone: "",
+    qr: {
+      voucher: "./images/voucher-qr-la-cuon.jpeg",
+      bank: ""
+    },
+    slogan: "Đủ vị cuốn tươi thanh mát, bún ốc, bún chả & đặc sản Việt",
     emoji: "🌯",
     accent: "#16A34A",
     accentSoft: "#DCFCE7",
     gradient: ["#16A34A", "#166534"],
-    tags: ["Gỏi cuốn", "Bánh tráng cuốn", "Thanh đạm"],
-    menu: []
+    tags: ["Vincom", "Freeship", "Bún ốc", "Bánh tráng cuốn", "Bún chả"],
+    menu: [
+      { id: 1, section: "single", category: "Món chính", name: "Bún ốc (50k)", price: 50000 },
+      { id: 2, section: "single", category: "Món chính", name: "Bún ốc (60k)", price: 60000 },
+      { id: 3, section: "single", category: "Món chính", name: "Bún ốc (70k)", price: 70000 },
+      { id: 4, section: "single", category: "Món chính", name: "Bánh tráng cuốn thịt quay", price: 100000 },
+      { id: 5, section: "single", category: "Món chính", name: "Bánh tôm Hồ Tây", price: 50000 },
+      { id: 6, section: "single", category: "Món chính", name: "Nem lụi", price: 90000 },
+      { id: 7, section: "single", category: "Món chính", name: "Bún mắm thịt quay", price: 60000 },
+      { id: 8, section: "single", category: "Món chính", name: "Bánh bột lọc Huế", price: 50000 },
+      { id: 9, section: "single", category: "Món chính", name: "Bún chả (60k)", price: 60000 },
+      { id: 10, section: "single", category: "Món chính", name: "Bún chả (70k)", price: 70000 },
+      { id: 11, section: "single", category: "Món chính", name: "Nem nướng Nha Trang", price: 60000 },
+      { id: 12, section: "single", category: "Món chính", name: "Bún trộn nem nướng", price: 60000 },
+      { id: 13, section: "single", category: "Món chính", name: "Bún trộn thịt nướng", price: 60000 },
+      { id: 14, section: "single", category: "Món chính", name: "Bún măng mọc", price: 50000 },
+      { id: 15, section: "single", category: "Món chính", name: "Bún măng ngan", price: 60000 },
+      { id: 16, section: "single", category: "Món chính", name: "Bún măng ngan mọc", price: 70000 }
+    ]
   },
   {
     id: "lau-nam-gia-khanh",
@@ -215,6 +290,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Lẩu & Nướng",
     cuisineDetail: "Lẩu nấm thiên nhiên bổ dưỡng",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Tinh hoa nấm quý thiên nhiên — Nước dùng ngọt thanh bổ dưỡng",
     emoji: "🍄",
     accent: "#65A30D",
@@ -231,6 +311,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Lẩu & Nướng",
     cuisineDetail: "Lẩu cay Tứ Xuyên tự chọn",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Tự chọn topping yêu thích — Nước dùng tê cay đậm đà",
     emoji: "🌶️",
     accent: "#DC2626",
@@ -247,6 +332,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Hàn & Nhật",
     cuisineDetail: "Mì Ramen Tonkotsu Nhật Bản",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Nước dùng ninh xương béo ngậy, thịt xá xíu mềm tan chuẩn Nhật",
     emoji: "🍥",
     accent: "#1E3A8A",
@@ -263,6 +353,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Tráng miệng & Healthy",
     cuisineDetail: "Sữa chua dẻo & Topping trân châu cốt dừa",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Sữa chua mát lạnh sánh mịn kết hợp trân châu cốt dừa nóng hổi",
     emoji: "🍨",
     accent: "#0284C7",
@@ -279,6 +374,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Món Việt",
     cuisineDetail: "Ẩm thực Việt truyền thống",
     location: "Tầng 03 & Tầng 04, Vincom Ocean Park 1",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Món ngon tròn vị — Phục vụ chu đáo tận tâm",
     emoji: "🍚",
     accent: "#B45309",
@@ -296,6 +396,10 @@ window.RESTAURANTS_DATA = [
     cuisineDetail: "Korean Noodle & Chicken",
     location: "Tầng 03, Vincom Mega Mall Ocean Park 1",
     phone: "0385 572 330",
+    qr: {
+      voucher: "./images/voucher-qr-won-won.jpeg",
+      bank: ""
+    },
     slogan: "More Together - More Delicious · Gà rán & Mì tương đen chuẩn Hàn",
     emoji: "🍗",
     accent: "#B81D24",
@@ -313,8 +417,7 @@ window.RESTAURANTS_DATA = [
         people: "1–2 người",
         bestSeller: true,
         price: 119000,
-        items: ["Mì tương đen", "Thịt lợn chua ngọt (size M)"],
-        img: "./images/combo-101-signature-1.jpg"
+        items: ["Mì tương đen", "Thịt lợn chua ngọt (size M)"]
       },
       {
         id: 102,
@@ -325,8 +428,7 @@ window.RESTAURANTS_DATA = [
         people: "1–2 người",
         bestSeller: false,
         price: 129000,
-        items: ["Gà signature", "Mì tương đen"],
-        img: "./images/combo-102-signature-2.jpg"
+        items: ["Gà signature", "Mì tương đen"]
       },
       {
         id: 103,
@@ -337,8 +439,7 @@ window.RESTAURANTS_DATA = [
         people: "2–3 người",
         bestSeller: false,
         price: 199000,
-        items: ["Mì tương đen", "Thịt lợn chua ngọt (size L)", "Mì cay VIP"],
-        img: "./images/combo-103-huyen-thoai.jpg"
+        items: ["Mì tương đen", "Thịt lợn chua ngọt (size L)", "Mì cay VIP"]
       },
       {
         id: 104,
@@ -349,8 +450,7 @@ window.RESTAURANTS_DATA = [
         people: "2–3 người",
         bestSeller: false,
         price: 199000,
-        items: ["Mì cay bò xúc xích", "Mì tương đen", "Gà sốt"],
-        img: "./images/combo-104-ban-than.jpg"
+        items: ["Mì cay bò xúc xích", "Mì tương đen", "Gà sốt"]
       },
       {
         id: 105,
@@ -361,8 +461,7 @@ window.RESTAURANTS_DATA = [
         people: "2–3 người",
         bestSeller: false,
         price: 259000,
-        items: ["Kimbap xúc xích", "Thịt lợn chua ngọt (size M)", "Gà sốt", "Mì tương đen"],
-        img: "./images/combo-105-no-ne.jpg"
+        items: ["Kimbap xúc xích", "Thịt lợn chua ngọt (size M)", "Gà sốt", "Mì tương đen"]
       },
       {
         id: 106,
@@ -373,8 +472,7 @@ window.RESTAURANTS_DATA = [
         people: "3–4 người",
         bestSeller: false,
         price: 249000,
-        items: ["Mì tương đen", "Thịt lợn chua ngọt (size M)", "Nem chua rán", "Khoai tây chiên", "Tokbokki chiên lắc phô mai"],
-        img: "./images/combo-106-vui-ve.jpg"
+        items: ["Mì tương đen", "Thịt lợn chua ngọt (size M)", "Nem chua rán", "Khoai tây chiên", "Tokbokki chiên lắc phô mai"]
       },
       {
         id: 107,
@@ -385,8 +483,7 @@ window.RESTAURANTS_DATA = [
         people: "3–4 người",
         bestSeller: true,
         price: 279000,
-        items: ["Kimbap xúc xích", "Cơm trộn heo chiên", "Gà signature", "Nem chua rán", "Mì tương đen"],
-        img: "./images/combo-107-gia-dinh.jpg"
+        items: ["Kimbap xúc xích", "Cơm trộn heo chiên", "Gà signature", "Nem chua rán", "Mì tương đen"]
       },
       {
         id: 108,
@@ -397,8 +494,7 @@ window.RESTAURANTS_DATA = [
         people: "3–4 người",
         bestSeller: true,
         price: 289000,
-        items: ["Mì tương đen", "Thịt lợn chua ngọt (size M)", "Mì cay VIP", "Gà sốt"],
-        img: "./images/combo-108-thom-them.jpg"
+        items: ["Mì tương đen", "Thịt lợn chua ngọt (size M)", "Mì cay VIP", "Gà sốt"]
       },
       {
         id: 109,
@@ -409,8 +505,7 @@ window.RESTAURANTS_DATA = [
         people: "4–5 người",
         bestSeller: true,
         price: 359000,
-        items: ["Mì tương đen", "Miến trộn thịt bò", "Thịt lợn chua ngọt (size L)", "Mì cay VIP", "Gà sốt"],
-        img: "./images/combo-109-trai-nghiem.jpg"
+        items: ["Mì tương đen", "Miến trộn thịt bò", "Thịt lợn chua ngọt (size L)", "Mì cay VIP", "Gà sốt"]
       },
       {
         id: 110,
@@ -421,60 +516,59 @@ window.RESTAURANTS_DATA = [
         people: "4–5 người",
         bestSeller: false,
         price: 389000,
-        items: ["Mì tương đen", "Mì cay VIP", "Gà signature", "Kimbap thịt bò xào", "Cơm trộn gà mắm tỏi", "Thịt lợn chua ngọt (size L)"],
-        img: "./images/combo-110-vip.jpg"
+        items: ["Mì tương đen", "Mì cay VIP", "Gà signature", "Kimbap thịt bò xào", "Cơm trộn gà mắm tỏi", "Thịt lợn chua ngọt (size L)"]
       },
 
       // ================= MENU MÓN LẺ CHÍNH THỨC (36 MÓN) =================
       // 1. GÀ (7 món)
-      { id: 1, section: "single", category: "Gà", name: "Gà signature", en: "Signature Fried Chicken", price: 99000, img: "./images/dish-01-ga-signature.jpg" },
-      { id: 2, section: "single", category: "Gà", name: "Gà sốt cay ngọt", en: "Sweet & Spicy Chicken", price: 119000, img: "./images/dish-02-ga-sot-cay-ngot.jpg" },
-      { id: 3, section: "single", category: "Gà", name: "Gà sốt tương tỏi", en: "Soy Garlic Chicken", price: 119000, img: "./images/dish-03-ga-sot-tuong-toi.jpg" },
-      { id: 4, section: "single", category: "Gà", name: "Gà sốt kem hành", en: "Creamy Green Onion Chicken", price: 119000, img: "./images/dish-04-ga-sot-kem-hanh.jpg" },
-      { id: 5, section: "single", category: "Gà", name: "Gà sốt mật ong", en: "Honey Chicken", price: 119000, img: "./images/dish-05-ga-sot-mat-ong.jpg" },
-      { id: 6, section: "single", category: "Gà", name: "Gà sốt phô mai", en: "Cheese Sauce Chicken", price: 119000, img: "./images/dish-06-ga-sot-pho-mai.jpg" },
-      { id: 7, section: "single", category: "Gà", name: "Gà lắc phô mai", en: "Cheese Shake Chicken", price: 119000, img: "./images/dish-07-ga-lac-pho-mai.jpg" },
+      { id: 1, section: "single", category: "Gà", name: "Gà signature", en: "Signature Fried Chicken", price: 99000 },
+      { id: 2, section: "single", category: "Gà", name: "Gà sốt cay ngọt", en: "Sweet & Spicy Chicken", price: 119000 },
+      { id: 3, section: "single", category: "Gà", name: "Gà sốt tương tỏi", en: "Soy Garlic Chicken", price: 119000 },
+      { id: 4, section: "single", category: "Gà", name: "Gà sốt kem hành", en: "Creamy Green Onion Chicken", price: 119000 },
+      { id: 5, section: "single", category: "Gà", name: "Gà sốt mật ong", en: "Honey Chicken", price: 119000 },
+      { id: 6, section: "single", category: "Gà", name: "Gà sốt phô mai", en: "Cheese Sauce Chicken", price: 119000 },
+      { id: 7, section: "single", category: "Gà", name: "Gà lắc phô mai", en: "Cheese Shake Chicken", price: 119000 },
 
       // 2. MÌ, MIẾN (6 món)
-      { id: 8, section: "single", category: "Mì, miến", name: "Mì tương đen", en: "Jajangmyeon / Black Bean Noodles", price: 59000, img: "./images/dish-08-mi-tuong-den.jpg" },
-      { id: 9, section: "single", category: "Mì, miến", name: "Thịt lợn chua ngọt (size M)", en: "Sweet & Sour Pork (size M)", price: 69000, img: "./images/dish-09-thit-lon-chua-ngot-m.jpg" },
-      { id: 10, section: "single", category: "Mì, miến", name: "Thịt lợn chua ngọt (size L)", en: "Sweet & Sour Pork (size L)", price: 89000, img: "./images/dish-10-thit-lon-chua-ngot-l.jpg" },
-      { id: 11, section: "single", category: "Mì, miến", name: "Mì cay bò", en: "Spicy Beef Noodles", price: 49000, img: "./images/dish-11-mi-cay-bo.jpg" },
-      { id: 12, section: "single", category: "Mì, miến", name: "Mì cay VIP", en: "Spicy Noodles VIP", price: 75000, img: "./images/dish-12-mi-cay-vip.jpg" },
-      { id: 13, section: "single", category: "Mì, miến", name: "Miến trộn thịt bò", en: "Stir-fried Glass Noodles with Beef", price: 55000, img: "./images/dish-13-mien-tron-thit-bo.jpg" },
+      { id: 8, section: "single", category: "Mì, miến", name: "Mì tương đen", en: "Jajangmyeon / Black Bean Noodles", price: 59000 },
+      { id: 9, section: "single", category: "Mì, miến", name: "Thịt lợn chua ngọt (size M)", en: "Sweet & Sour Pork (size M)", price: 69000 },
+      { id: 10, section: "single", category: "Mì, miến", name: "Thịt lợn chua ngọt (size L)", en: "Sweet & Sour Pork (size L)", price: 89000 },
+      { id: 11, section: "single", category: "Mì, miến", name: "Mì cay bò", en: "Spicy Beef Noodles", price: 49000 },
+      { id: 12, section: "single", category: "Mì, miến", name: "Mì cay VIP", en: "Spicy Noodles VIP", price: 75000 },
+      { id: 13, section: "single", category: "Mì, miến", name: "Miến trộn thịt bò", en: "Stir-fried Glass Noodles with Beef", price: 55000 },
 
       // 3. KIMBAP (4 món)
-      { id: 14, section: "single", category: "Kimbap", name: "Kimbap xúc xích", en: "Sausage Kimbap", price: 35000, img: "./images/dish-14-kimbap-xuc-xich.jpg" },
-      { id: 15, section: "single", category: "Kimbap", name: "Kimbap gà chiên", en: "Fried Chicken Kimbap", price: 39000, img: "./images/dish-15-kimbap-ga-chien.jpg" },
-      { id: 16, section: "single", category: "Kimbap", name: "Kimbap thịt bò xào", en: "Stir-fried Beef Kimbap", price: 45000, img: "./images/dish-16-kimbap-thit-bo-xao.jpg" },
-      { id: 17, section: "single", category: "Kimbap", name: "Kimbap heo chiên", en: "Fried Pork Kimbap", price: 45000, img: "./images/dish-17-kimbap-heo-chien.jpg" },
+      { id: 14, section: "single", category: "Kimbap", name: "Kimbap xúc xích", en: "Sausage Kimbap", price: 35000 },
+      { id: 15, section: "single", category: "Kimbap", name: "Kimbap gà chiên", en: "Fried Chicken Kimbap", price: 39000 },
+      { id: 16, section: "single", category: "Kimbap", name: "Kimbap thịt bò xào", en: "Stir-fried Beef Kimbap", price: 45000 },
+      { id: 17, section: "single", category: "Kimbap", name: "Kimbap heo chiên", en: "Fried Pork Kimbap", price: 45000 },
 
       // 4. CƠM TRỘN (3 món)
-      { id: 18, section: "single", category: "Cơm trộn", name: "Cơm trộn gà mắm tỏi", en: "Garlic Soy Chicken Rice Bowl", price: 55000, img: "./images/dish-18-com-tron-ga-mam-toi.jpg" },
-      { id: 19, section: "single", category: "Cơm trộn", name: "Cơm trộn heo chiên", en: "Fried Pork Rice Bowl", price: 55000, img: "./images/dish-19-com-tron-heo-chien.jpg" },
-      { id: 20, section: "single", category: "Cơm trộn", name: "Cơm trộn thịt bò", en: "Beef Rice Bowl", price: 49000, img: "./images/dish-20-com-tron-thit-bo.jpg" },
+      { id: 18, section: "single", category: "Cơm trộn", name: "Cơm trộn gà mắm tỏi", en: "Garlic Soy Chicken Rice Bowl", price: 55000 },
+      { id: 19, section: "single", category: "Cơm trộn", name: "Cơm trộn heo chiên", en: "Fried Pork Rice Bowl", price: 55000 },
+      { id: 20, section: "single", category: "Cơm trộn", name: "Cơm trộn thịt bò", en: "Beef Rice Bowl", price: 49000 },
 
       // 5. MÓN ĂN VẶT (6 món)
-      { id: 21, section: "single", category: "Món ăn vặt", name: "Tokbokki", en: "Korean Rice Cakes", price: 45000, img: "./images/dish-21-tokbokki.jpg" },
-      { id: 22, section: "single", category: "Món ăn vặt", name: "Tokbokki rose", en: "Rose Tteokbokki", price: 59000, img: "./images/dish-22-tokbokki-rose.jpg" },
-      { id: 23, section: "single", category: "Món ăn vặt", name: "Tokbokki chiên lắc phô mai", en: "Cheese Shake Fried Tteokbokki", price: 39000, img: "./images/dish-23-tokbokki-chien-lac-pho-mai.jpg" },
-      { id: 24, section: "single", category: "Món ăn vặt", name: "Nem chua rán đặc biệt", en: "Special Fried Fermented Pork Roll", price: 55000, img: "./images/dish-24-nem-chua-ran-dac-biet.jpg" },
-      { id: 25, section: "single", category: "Món ăn vặt", name: "Khoai tây chiên", en: "French Fries", price: 39000, img: "./images/dish-25-khoai-tay-chien.jpg" },
-      { id: 26, section: "single", category: "Món ăn vặt", name: "Khoai tây chiên lắc phô mai", en: "Cheese Shake French Fries", price: 45000, img: "./images/dish-26-khoai-tay-chien-lac-pho-mai.jpg" },
+      { id: 21, section: "single", category: "Món ăn vặt", name: "Tokbokki", en: "Korean Rice Cakes", price: 45000 },
+      { id: 22, section: "single", category: "Món ăn vặt", name: "Tokbokki rose", en: "Rose Tteokbokki", price: 59000 },
+      { id: 23, section: "single", category: "Món ăn vặt", name: "Tokbokki chiên lắc phô mai", en: "Cheese Shake Fried Tteokbokki", price: 39000 },
+      { id: 24, section: "single", category: "Món ăn vặt", name: "Nem chua rán đặc biệt", en: "Special Fried Fermented Pork Roll", price: 55000 },
+      { id: 25, section: "single", category: "Món ăn vặt", name: "Khoai tây chiên", en: "French Fries", price: 39000 },
+      { id: 26, section: "single", category: "Món ăn vặt", name: "Khoai tây chiên lắc phô mai", en: "Cheese Shake French Fries", price: 45000 },
 
       // 6. ĐỒ UỐNG (2 món)
-      { id: 27, section: "single", category: "Đồ uống", name: "Coca", en: "Coca Cola", price: 15000, img: "./images/dish-27-coca.jpg" },
-      { id: 28, section: "single", category: "Đồ uống", name: "Nước lọc", en: "Bottled Water", price: 10000, img: "./images/dish-28-nuoc-loc.jpg" },
+      { id: 27, section: "single", category: "Đồ uống", name: "Coca", en: "Coca Cola", price: 15000 },
+      { id: 28, section: "single", category: "Đồ uống", name: "Nước lọc", en: "Bottled Water", price: 10000 },
 
       // 7. COMBO NHÂN VIÊN (8 suất)
-      { id: 29, section: "single", category: "Combo nhân viên", name: "Combo cơm trộn heo chiên", en: "Staff Set · Fried Pork Rice + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000, img: "./images/dish-29-combo-com-tron-heo-chien.jpg" },
-      { id: 30, section: "single", category: "Combo nhân viên", name: "Combo cơm trộn bò xào", en: "Staff Set · Stir-fried Beef Rice + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000, img: "./images/dish-30-combo-com-tron-bo-xao.jpg" },
-      { id: 31, section: "single", category: "Combo nhân viên", name: "Combo cơm trộn gà mắm tỏi", en: "Staff Set · Garlic Soy Chicken Rice + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000, img: "./images/dish-31-combo-com-tron-ga-mam-toi.jpg" },
-      { id: 32, section: "single", category: "Combo nhân viên", name: "Combo cơm trộn gà chiên", en: "Staff Set · Fried Chicken Rice + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000, img: "./images/dish-32-combo-com-tron-ga-chien.jpg" },
-      { id: 33, section: "single", category: "Combo nhân viên", name: "Combo kimbap bò xào", en: "Staff Set · Beef Kimbap + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000, img: "./images/dish-33-combo-kimbap-bo-xao.jpg" },
-      { id: 34, section: "single", category: "Combo nhân viên", name: "Combo kimbap xúc xích", en: "Staff Set · Sausage Kimbap + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000, img: "./images/dish-34-combo-kimbap-xuc-xich.jpg" },
-      { id: 35, section: "single", category: "Combo nhân viên", name: "Combo kimbap heo chiên", en: "Staff Set · Fried Pork Kimbap + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000, img: "./images/dish-35-combo-kimbap-heo-chien.jpg" },
-      { id: 36, section: "single", category: "Combo nhân viên", name: "Combo kimbap gà chiên", en: "Staff Set · Fried Chicken Kimbap + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000, img: "./images/dish-36-combo-kimbap-ga-chien.jpg" }
+      { id: 29, section: "single", category: "Combo nhân viên", name: "Combo cơm trộn heo chiên", en: "Staff Set · Fried Pork Rice + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000 },
+      { id: 30, section: "single", category: "Combo nhân viên", name: "Combo cơm trộn bò xào", en: "Staff Set · Stir-fried Beef Rice + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000 },
+      { id: 31, section: "single", category: "Combo nhân viên", name: "Combo cơm trộn gà mắm tỏi", en: "Staff Set · Garlic Soy Chicken Rice + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000 },
+      { id: 32, section: "single", category: "Combo nhân viên", name: "Combo cơm trộn gà chiên", en: "Staff Set · Fried Chicken Rice + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000 },
+      { id: 33, section: "single", category: "Combo nhân viên", name: "Combo kimbap bò xào", en: "Staff Set · Beef Kimbap + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000 },
+      { id: 34, section: "single", category: "Combo nhân viên", name: "Combo kimbap xúc xích", en: "Staff Set · Sausage Kimbap + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000 },
+      { id: 35, section: "single", category: "Combo nhân viên", name: "Combo kimbap heo chiên", en: "Staff Set · Fried Pork Kimbap + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000 },
+      { id: 36, section: "single", category: "Combo nhân viên", name: "Combo kimbap gà chiên", en: "Staff Set · Fried Chicken Kimbap + Drink & Dessert", note: "Kèm sâm dứa, dưa hấu, củ đậu", price: 60000 }
     ]
   },
   {
@@ -485,6 +579,11 @@ window.RESTAURANTS_DATA = [
     cuisine: "Món Việt",
     cuisineDetail: "Phở bò truyền thống Hà Nội",
     location: "Quán ăn trưa nhóm · Ngoài danh sách Voucher",
+    phone: "",
+    qr: {
+      voucher: "",
+      bank: ""
+    },
     slogan: "Nước dùng ninh xương ngọt thanh, phở bò tái chín chuẩn vị Phố Cổ",
     emoji: "🍜",
     accent: "#991B1B",
